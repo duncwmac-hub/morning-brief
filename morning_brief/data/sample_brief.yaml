@@ -1,0 +1,106 @@
+# Sample brief — generic, no personal data.
+# This is what `brief --sample` renders.
+
+title: "DAILY BRIEF"
+date: "Sat 2026-04-25"
+
+items:
+  - type: bar_metric
+    label: "RUNWAY"
+    value: 14
+    unit: w
+    bar:
+      value: 14
+      max: 26
+    primary: "$4,820 in"
+    delta: "$180 vs plan ▼"
+    detail: |
+      Bank balance: $4,820
+      7-day cashflow: -$180 vs plan
+      Major outflows in next 14 days:
+        - Rent       $980 (5d)
+        - Utilities  $120 (12d)
+      At current burn, runway is 14 weeks. Plan target was 16.
+    sources:
+      - "https://example.com/your-bank"
+
+  - type: top3
+    label: "TOP 3"
+    headlines:
+      - "Project A: blocker reply due Mon. Silent Fri."
+      - "Boots: wax arrived. On the bench, not the floor."
+      - "Side-project: 0 commits this week."
+    detail:
+      - label: "Project A"
+        text: |
+          Last contact: 2026-04-22. Reply window closes Monday.
+          Two unanswered questions outstanding.
+      - label: "Boots"
+        text: |
+          Saffir Pâte de Luxe arrived 2 days ago.
+          Stitching needs Revivo before next winter.
+      - label: "Side-project"
+        text: |
+          Last commit: 2026-04-18 (one week stale).
+          One half-finished branch on `feat/onboarding`.
+    sources:
+      - "https://github.com/your/side-project"
+
+  - type: deadlines
+    label: "DEADLINES"
+    horizon_days: 30
+    deadlines:
+      - days: 3
+        text: "Project A reply window closes"
+      - days: 11
+        text: "Quarterly tax filing"
+      - days: 19
+        text: "Renewal: domain you forgot you owned"
+    detail: |
+      Full date list (next 90 days):
+        +3   Project A reply window
+        +11  Quarterly tax filing
+        +19  Domain renewal
+        +28  Insurance review
+        +45  Annual subscription bills cluster
+        +62  Conference early-bird ends
+
+  - type: body
+    label: "BODY"
+    sleep:
+      value: 5
+      unit: h
+      status: warn
+    outdoor:
+      value: 0
+      unit: m
+      status: warn
+    mood:
+      value: null
+      status: ok
+    trend: [4, 5, 5, 6, 6, 7, 6, 5, 5, 6, 6, 7, 5, 5]
+    detail: |
+      14-day rolling averages:
+        sleep:    5.6 h    (target: 7.5)
+        outdoor:  18 min   (target: 60)
+        mood:     not logged often enough
+
+      Two warnings today: sleep <6h and zero outdoor minutes yesterday.
+      Information visible only — no demand attached.
+
+  - type: one_thing
+    label: "ONE THING"
+    body: |
+      Open weather data: DWD ICON now publishes hourly grids
+      for all of Europe. Free, CC-BY 4.0. Replaces what would
+      cost ~$10k/yr from commercial providers.
+    detail: |
+      Source: opendata.dwd.de/weather/nwp/icon-eu/
+      Update cadence: every 3 hours, 0–120h forecast
+      Resolution: ~6.5 km
+      Format: GRIB2 (use ecmwf-opendata or wgrib2 to decode)
+
+      Why it matters: any project needing reliable hourly EU
+      weather forecast can now do it for free.
+    sources:
+      - "https://opendata.dwd.de/weather/nwp/icon-eu/"

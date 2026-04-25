@@ -1,0 +1,75 @@
+# Copy to ~/.config/morning-brief/brief.yaml and edit.
+# Items render in order. Skip an item by removing it.
+#
+# Schema:
+#   title:  string  shown at the top
+#   date:   string  optional; defaults to today
+#   items:  list    ordered, each item has a `type:` and type-specific fields
+#
+# Item types: bar_metric · top3 · deadlines · body · one_thing
+#
+# Common fields on every item:
+#   detail:   string or list — the drilled-in view
+#   sources:  list of URLs or file paths — opened lazily with `o`
+
+title: "MORNING BRIEF"
+date: ""   # leave blank for auto
+
+items:
+  # 1) RUNWAY — a bar with a primary number and a delta line
+  - type: bar_metric
+    label: "RUNWAY"
+    value: 14
+    unit: w
+    bar: { value: 14, max: 26 }
+    primary: "£4,820 in"
+    delta: "£180 vs plan ▼"
+    detail: |
+      Replace this with whatever you want to see when you drill in.
+      A common pattern: 7-day cashflow, top outflows, runway calc.
+    sources:
+      - "https://your.bank.example/dashboard"
+
+  # 2) TOP 3 — three headline-style items, the centerpiece
+  - type: top3
+    label: "TOP 3"
+    headlines:
+      - "Headline one — verb-led, present tense, no padding"
+      - "Headline two"
+      - "Headline three"
+    detail:
+      - label: "Headline one"
+        text: "Expanded context for headline one."
+      - label: "Headline two"
+        text: "Expanded context for headline two."
+      - label: "Headline three"
+        text: "Expanded context for headline three."
+
+  # 3) DEADLINES — countdown list, sorted ascending by `days`
+  - type: deadlines
+    label: "DEADLINES"
+    horizon_days: 30
+    deadlines:
+      - { days: 3,  text: "Something due Monday" }
+      - { days: 11, text: "Something due in 11 days" }
+    detail: "Optional fuller list, e.g. next 90 days."
+
+  # 4) BODY — sleep / outdoor / mood + a 14-day sparkline
+  - type: body
+    label: "BODY"
+    sleep:    { value: 5, unit: h, status: warn }
+    outdoor:  { value: 0, unit: m, status: warn }
+    mood:     { value: null, status: ok }
+    trend: [4, 5, 5, 6, 6, 7, 6, 5, 5, 6, 6, 7, 5, 5]
+    detail: |
+      Whatever rolling averages or context you want to see.
+
+  # 5) ONE THING — a single news/insight item
+  - type: one_thing
+    label: "ONE THING"
+    body: |
+      A short two-or-three-line headline.
+    detail: |
+      Background, sources, why it matters.
+    sources:
+      - "https://example.com/the-thing"

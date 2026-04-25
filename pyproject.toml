@@ -1,0 +1,41 @@
+[project]
+name = "morning-brief"
+version = "0.1.0"
+description = "POTUS-model personal Morning Brief — terminal TUI with fixed 2-level drill-down and hybrid timing."
+authors = [{name = "Duncan Macleod", email = "duncan@clearpronounce.com"}]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.10"
+keywords = ["tui", "textual", "personal", "dashboard", "brief", "terminal"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Office/Business",
+  "Topic :: Terminals",
+]
+dependencies = [
+  "textual>=0.60",
+  "pyyaml>=6.0",
+  "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = ["textual-dev>=1.0"]
+
+[project.scripts]
+brief = "morning_brief.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/duncwmac-hub/morning-brief"
+Issues = "https://github.com/duncwmac-hub/morning-brief/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["morning_brief"]
